@@ -1,0 +1,28 @@
+name: Mirror to GitLab
+
+on:
+  push:
+  delete:
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Show what would change without pushing
+        type: boolean
+        default: false
+
+concurrency:
+  group: mirror-gitlab
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: jacks3tr/GHtoGL@v1
+        with:
+          gitlab-token: ${{ secrets.GITLAB_TOKEN }}
+          gitlab-namespace: jacks3tr
+          manage-gitlab: true
+          dry-run: ${{ inputs.dry-run || false }}
